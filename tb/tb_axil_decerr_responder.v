@@ -52,6 +52,7 @@ module tb_axil_decerr_responder;
                 if (bvalid) begin b_pending = 0; resp = bresp; end
                 @(posedge clk);
             end
+            #1; // settle before clearing bready -- see tb_axil_write_slave_port.v header
             bready = 0; aw_decerr = 0;
         end
     endtask
@@ -76,6 +77,7 @@ module tb_axil_decerr_responder;
                 if (rvalid) begin r_pending = 0; resp = rresp; end
                 @(posedge clk);
             end
+            #1;
             rready = 0; ar_decerr = 0;
         end
     endtask

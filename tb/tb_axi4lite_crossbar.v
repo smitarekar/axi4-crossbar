@@ -134,6 +134,7 @@ module tb_axi4lite_crossbar;
                 if (m0_bvalid) begin b_pending = 0; resp = m0_bresp; end
                 @(posedge clk);
             end
+            #1; // settle before clearing bready -- see tb_axil_write_slave_port.v header
             m0_bready = 0;
         end
     endtask
@@ -159,6 +160,7 @@ module tb_axi4lite_crossbar;
                 if (m1_bvalid) begin b_pending = 0; resp = m1_bresp; end
                 @(posedge clk);
             end
+            #1;
             m1_bready = 0;
         end
     endtask
@@ -182,6 +184,7 @@ module tb_axi4lite_crossbar;
                 if (m0_rvalid) begin r_pending = 0; data = m0_rdata; resp = m0_rresp; end
                 @(posedge clk);
             end
+            #1;
             m0_rready = 0;
         end
     endtask
@@ -205,6 +208,7 @@ module tb_axi4lite_crossbar;
                 if (m1_rvalid) begin r_pending = 0; data = m1_rdata; resp = m1_rresp; end
                 @(posedge clk);
             end
+            #1;
             m1_rready = 0;
         end
     endtask

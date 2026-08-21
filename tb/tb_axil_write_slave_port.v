@@ -63,7 +63,13 @@ module tb_axil_write_slave_port;
     // condition first (settled via #1, before consuming any edge) and
     // only then consumes the edge that actually registers it in the DUT
     // -- checking after the edge can observe a signal that already came
-    // and went.
+    // and went. The same reasoning applies in reverse when a task is done
+    // with a signal the DUT still needs at the edge just consumed (e.g.
+    // BREADY, still needed by the RESP->IDLE transition that edge
+    // triggers): clearing it with a bare blocking assignment immediately
+    // after @(posedge clk) races the DUT's own same-edge evaluation
+    // (unspecified relative order), so every such clear settles with #1
+    // first too.
     task automatic do_write0(input [31:0] addr, input [31:0] data);
         reg aw_pending, w_pending, b_pending;
         begin
@@ -86,6 +92,7 @@ module tb_axil_write_slave_port;
                 if (m0_bvalid) b_pending = 0;
                 @(posedge clk);
             end
+            #1; // settle before clearing bready -- see file header
             m0_bready = 0; m0_want = 0;
         end
     endtask
@@ -112,6 +119,7 @@ module tb_axil_write_slave_port;
                 if (m1_bvalid) b_pending = 0;
                 @(posedge clk);
             end
+            #1;
             m1_bready = 0; m1_want = 0;
         end
     endtask
@@ -149,6 +157,7 @@ module tb_axil_write_slave_port;
                 if (m0_bvalid) b_pending = 0;
                 @(posedge clk);
             end
+            #1; // settle before clearing bready -- see file header
             m0_bready = 0; m0_want = 0;
         end
     endtask

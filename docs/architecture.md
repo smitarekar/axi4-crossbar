@@ -23,11 +23,41 @@ cycle. See "Arbitration" below.
 | --    | anything else | --    | --                            | DECERR |
 
 S2's window is 16 bytes, not a round number, because it's sized to match
-[`apb-uart`](https://github.com/smitarekar/apb-uart)'s real register map if
-the optional bridge (step 5) gets built: `apb_uart_top` decodes on
-`PADDR[3:2]`, 4 word registers, `0x0`/`0x4`/`0x8`/`0xC` --
-`STATUS`/`TXDATA`/`RXDATA`/`BAUDDIV`. No point inventing a window size when
-the real peripheral already defines one.
+[`apb-uart`](https://github.com/smitarekar/apb-uart)'s real register map:
+`apb_uart_top` decodes on `PADDR[3:2]`, 4 word registers, `0x0`/`0x4`/`0x8`/`0xC`
+-- `STATUS`/`TXDATA`/`RXDATA`/`BAUDDIV`. No point inventing a window size
+when the real peripheral already defines one.
+
+## Optional: S2 through a real APB peripheral
+
+`rtl/axil_to_apb_bridge.v` turns S2's generic AXI4-Lite slave port into an
+APB3 master, so S2 can drive `apb-uart`'s real `apb_uart_top` instead of a
+behavioral RAM stand-in (`tb_axi4lite_crossbar.v` and the UVM environment
+both still use the RAM model on S2 -- the bridge is a separate,
+additional path, not a replacement). One shared APB engine (`PSEL`/
+`PENABLE`/`PADDR` are single-ported) serializes AXI write and read
+requests onto the bus; fixed write-over-read priority when both are
+pending at once, since a single UART register file behind one bridge has
+no real fairness requirement to speak of.
+
+Needs `apb-uart` cloned as a sibling of this repo:
+
+```
+cd ~/Developer/vlsi-portfolio   # or wherever both repos live
+git clone https://github.com/smitarekar/apb-uart.git
+cd axi4-crossbar/sim
+make bridge
+```
+
+```
+$ make bridge
+...
+APB_BRIDGE TB: PASS (6 checks)
+```
+
+Not part of `sim`/`unit` -- this repo has to build standalone without
+that dependency, so the bridge is its own `make bridge` target instead of
+folded into the default build.
 
 Any address that doesn't fall in S0, S1, or S2's range gets a `DECERR`
 response on the B or R channel -- not X-propagation, not a hang. The

@@ -71,6 +71,7 @@ module tb_axil_read_slave_port;
                 if (m0_rvalid) begin r_pending = 0; data = m0_rdata; end
                 @(posedge clk);
             end
+            #1; // settle before clearing rready -- see tb_axil_write_slave_port.v header
             m0_rready = 0; m0_want = 0;
         end
     endtask
@@ -95,6 +96,7 @@ module tb_axil_read_slave_port;
                 if (m1_rvalid) begin r_pending = 0; data = m1_rdata; end
                 @(posedge clk);
             end
+            #1;
             m1_rready = 0; m1_want = 0;
         end
     endtask

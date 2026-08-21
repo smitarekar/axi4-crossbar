@@ -1,4 +1,4 @@
-.PHONY: sim unit clean
+.PHONY: sim unit bridge clean
 
 unit:
 	cd .. && iverilog -o sim/tb_axil_addr_decode.vvp rtl/axil_addr_decode.v tb/tb_axil_addr_decode.v && vvp sim/tb_axil_addr_decode.vvp
@@ -11,6 +11,15 @@ RTL := rtl/axil_addr_decode.v rtl/rr_arbiter2.v rtl/axil_write_slave_port.v rtl/
 
 sim: unit
 	cd .. && iverilog -o sim/tb_axi4lite_crossbar.vvp $(RTL) tb/tb_axi4lite_crossbar.v && vvp sim/tb_axi4lite_crossbar.vvp
+
+# Optional: builds the S2 -> APB -> UART bridge against the real apb-uart
+# RTL. Needs apb-uart cloned as a sibling of this repo (../apb-uart) --
+# not part of `sim`/`unit` since this repo has to build standalone
+# without that dependency.
+APB_UART_RTL := ../apb-uart/rtl/apb_uart_top.v ../apb-uart/rtl/baud_gen.v ../apb-uart/rtl/uart_tx.v ../apb-uart/rtl/uart_rx.v
+
+bridge:
+	cd .. && iverilog -o sim/tb_axil_to_apb_bridge.vvp rtl/axil_to_apb_bridge.v $(APB_UART_RTL) tb/tb_axil_to_apb_bridge.v && vvp sim/tb_axil_to_apb_bridge.vvp
 
 clean:
 	rm -f *.vvp
