@@ -40,7 +40,8 @@ module axil_decerr_responder (
     // fire in that very cycle. If the WIDLE branch below didn't account
     // for that, aw_fire/w_fire would be invisible to it (it only reads
     // wstate's pre-edge value) and the transaction would stall forever.
-    wire fresh_start = (wstate == WIDLE) && awvalid && aw_decerr;
+    // Gated on !rst -- see rr_arbiter2.v's grant0/grant1 comment for why.
+    wire fresh_start = (wstate == WIDLE) && awvalid && aw_decerr && !rst;
     wire w_eff_active = (wstate == WACTIVE) || fresh_start;
     wire eff_aw_done  = (wstate == WIDLE) ? 1'b0 : aw_done;
     wire eff_w_done   = (wstate == WIDLE) ? 1'b0 : w_done;
@@ -79,7 +80,7 @@ module axil_decerr_responder (
     localparam RIDLE = 2'd0, RACTIVE = 2'd1, RRESP_ST = 2'd2;
     reg [1:0] rstate;
 
-    wire r_fresh_start = (rstate == RIDLE) && arvalid && ar_decerr;
+    wire r_fresh_start = (rstate == RIDLE) && arvalid && ar_decerr && !rst;
     wire r_eff_active  = (rstate == RACTIVE) || r_fresh_start;
     assign arready = r_eff_active;
     wire ar_fire = arvalid && arready;

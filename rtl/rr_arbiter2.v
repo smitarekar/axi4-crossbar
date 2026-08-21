@@ -18,8 +18,17 @@ module rr_arbiter2 (
 );
     reg priority_m0;
 
-    assign grant0 = req0 && (!req1 || priority_m0);
-    assign grant1 = req1 && (!req0 || !priority_m0);
+    // Gated on !rst: without this, a requester asserted during reset (state
+    // is IDLE during reset too, same as after it) can get a combinational
+    // grant despite rst being held -- the registered state that consumes it
+    // gets wiped by the very next reset-holding edge, but a driver that
+    // already saw the resulting *ready go high has no way to know that,
+    // and ends up waiting forever for a response that was never going to
+    // come. Found by a UVM driver that starts stimulating at time 0 instead
+    // of waiting out reset first, unlike this repo's plain-Verilog
+    // testbenches -- see docs/architecture.md.
+    assign grant0 = req0 && (!req1 || priority_m0) && !rst;
+    assign grant1 = req1 && (!req0 || !priority_m0) && !rst;
 
     always @(posedge clk or posedge rst) begin
         if (rst)
