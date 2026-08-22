@@ -13,6 +13,10 @@ in the same cycle both go through with no stalling -- the crossbar only
 has to arbitrate when both masters target the *same* slave in the same
 cycle. See "Arbitration" below.
 
+![Block diagram: 2 masters, the crossbar's internal per-slave arbitration, 3 slaves, optional APB-UART bridge](diagrams/block_diagram.svg)
+
+(source: [`diagrams/block_diagram.drawio`](diagrams/block_diagram.drawio))
+
 ## Address map
 
 | Slave | Base         | Size  | Range                       | What's there |
@@ -87,6 +91,10 @@ master's requests to that slave until the owner's B (or R) response has
 gone back to it. That's what makes "who does this response belong to"
 answerable without an ID: at most one transaction per slave per channel
 is ever in flight.
+
+![Sequence/timing diagram: one contended write to S0, from both masters' request through arbitration to the slave response](diagrams/sequence_diagram.svg)
+
+(source: [`diagrams/sequence_diagram.drawio`](diagrams/sequence_diagram.drawio))
 
 ### The same-cycle-completion trap
 
