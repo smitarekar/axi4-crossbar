@@ -17,4 +17,8 @@ package crossbar_pkg;
     `include "axi4l_env.sv"
     `include "axi4l_base_test.sv"
     `include "tests/smoke_test.sv"
+    `include "tests/single_master_test.sv"
+    `include "tests/contention_fairness_test.sv"
+    `include "tests/back_to_back_test.sv"
+    `include "tests/decerr_test.sv"
 endpackage

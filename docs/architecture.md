@@ -139,3 +139,61 @@ INFO: back-to-back M0 write-to-write gap = 20 ns (measured, not assumed)
 20ns at a 10ns clock period is 2 cycles: one for the B response to land,
 one for the next AW/W grant+accept -- the minimum the FSM design allows,
 confirmed by simulation rather than derived on paper and hoped for.
+
+## UVM environment (tb/uvm/)
+
+Real SystemVerilog UVM (Accellera's `uvm-core`, class-based, not
+`pyuvm`), built against Verilator -- see `tb/uvm_setup/` for the three
+patches that takes. Agent per master (M0/M1: sequencer + driver +
+monitor), a passive `axi4l_monitor` on each slave port (S0/S1/S2), a
+scoreboard that independently predicts the expected slave from address
+(`axi4l_addr_map`, a plain function -- it doesn't trust the DUT's own
+decoder to grade itself) and checks both routing and data integrity, and
+a coverage collector.
+
+Two bugs turned up while getting this running that the plain-Verilog
+testbenches (`tb/*.v`) never hit:
+
+- **Reset gating.** `rr_arbiter2`'s `grant0`/`grant1` and
+  `axil_decerr_responder`'s fresh-start signals were combinational
+  functions of req/state alone, not gated on `rst`. Since `IDLE` is both
+  the reset state and a normal operating state, a requester asserted
+  during reset could get a combinational grant despite `rst` being held
+  -- the registered state that depends on it gets wiped by the next
+  reset-holding edge, but a master that already saw the resulting READY
+  go high has no way to know that and waits forever for a response that
+  was never coming. The `tb/*.v` testbenches always drove stimulus a few
+  cycles after deasserting reset; the UVM driver starts stimulating at
+  time 0, exposing it immediately. Fixed by gating both at the source
+  (`&& !rst`).
+- **Monitor sampling edge.** A passive monitor watching `#1` after
+  `posedge clk` is watching one step behind a driver that clears its own
+  VALID with a non-blocking assignment right at the very edge it just
+  got accepted on (no settling delay before the clear) -- the crossbar's
+  same-cycle-completion fast path (above) means accept-and-withdraw can
+  happen entirely within one posedge's timestep, and `#1`-after-that-same-
+  posedge is already too late to see it. Fixed by sampling at `negedge
+  clk` instead (`axi4l_monitor.sv`) -- mid-cycle, well after the driver's
+  post-edge updates have settled and well before the next edge could
+  change anything.
+
+Also: Verilator doesn't support class-member covergroups
+(`` `uvm_analysis_imp_decl``-fed `covergroup`s get silently elided --
+"Unsupported: covergroup coverpoint referencing enclosing class member"
+-- rather than erroring), so `axi4l_coverage.sv`'s functional coverage
+is tracked with plain bins, not a SystemVerilog `covergroup`.
+
+And a testbench-methodology lesson, not an RTL bug: the first attempt at
+`contention_fairness_test`'s fairness check synchronized one write from
+each master per round (first via bare `fork`, then via a shared
+`uvm_event` to force both AWVALIDs into the same simulated instant) and
+came out 100% skewed to one master every round, in a UVM/Verilator
+process-scheduling way that didn't actually reflect the RTL (confirmed
+by directly instrumenting `rr_arbiter2`, which showed perfect
+alternation the whole time). Switched to sustained back-to-back bursts
+from both masters instead -- same technique `tb_rr_arbiter2.v` itself
+uses -- and measured the longest run of consecutive same-master grants
+instead of a raw win count (which is a poor metric here: each master's
+count is trivially bounded by how many requests it made, independent of
+fairness). That streak comes out to exactly 1, matching the arbiter's
+unit-level guarantee.

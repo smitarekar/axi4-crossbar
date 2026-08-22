@@ -5,6 +5,16 @@
 // processes, matching the DUT's own independent write/read arbitration
 // (see docs/architecture.md) -- a write and a read can be in flight on
 // the same port at once.
+//
+// Samples at negedge, not #1-after-posedge: a driver clears its own
+// VALID with a non-blocking assignment right at the same posedge it just
+// got accepted on (no settling delay before the clear), so a same-cycle
+// grant (see the "same-cycle-completion trap" in docs/architecture.md)
+// can be accepted and withdrawn entirely within one posedge's timestep --
+// a monitor checking #1 after that posedge is already too late. Sampling
+// at negedge instead lands mid-cycle, well after the driver's post-edge
+// updates have settled and well before the next edge could change
+// anything, so it reliably sees whatever was true for the whole cycle.
 class axi4l_monitor extends uvm_monitor;
     `uvm_component_utils(axi4l_monitor)
 
@@ -38,8 +48,7 @@ class axi4l_monitor extends uvm_monitor;
         bit [31:0] awaddr_c, wdata_c;
         bit [3:0]  wstrb_c;
         forever begin
-            @(posedge vif.clk);
-            #1;
+            @(negedge vif.clk);
             if (!aw_done && vif.awvalid && vif.awready) begin
                 axi4l_txn start_txn = axi4l_txn::type_id::create("w_start_txn");
                 aw_done = 1; awaddr_c = vif.awaddr;
@@ -67,8 +76,7 @@ class axi4l_monitor extends uvm_monitor;
         bit        ar_done;
         bit [31:0] araddr_c;
         forever begin
-            @(posedge vif.clk);
-            #1;
+            @(negedge vif.clk);
             if (!ar_done && vif.arvalid && vif.arready) begin
                 axi4l_txn start_txn = axi4l_txn::type_id::create("r_start_txn");
                 ar_done = 1; araddr_c = vif.araddr;
