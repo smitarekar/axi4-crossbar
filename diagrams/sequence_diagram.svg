@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 630" width="1500" height="630">
-<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L8,3 z" fill="#333333"/></marker></defs>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L8,3 z" fill="#64748b"/></marker></defs>
 <rect x="0" y="0" width="1500" height="630" fill="#ffffff"/>
 <text x="20" y="34" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="bold" fill="#1a1a1a">axi4-crossbar: one contended write to S0, cycle by cycle</text>
 <text x="20" y="54" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#666666">rr_arbiter2's same-cycle fast path -- grant, AW, and W can all resolve within one clock edge</text>
@@ -8,60 +8,60 @@
 <text x="1030.0" y="118" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#333" text-anchor="middle">cycle 2</text>
 <text x="1290.0" y="118" font-family="Helvetica,Arial,sans-serif" font-size="12" font-weight="bold" fill="#333" text-anchor="middle">cycle 3</text>
 <text x="40" y="169.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333" text-anchor="start">M0 AWVALID+WVALID (wants S0)</text>
-<rect x="380" y="130" width="252" height="62" rx="8" ry="8" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<rect x="380" y="130" width="252" height="62" rx="8" ry="8" fill="#99f6e4" stroke="#64748b" stroke-width="1.5"/>
 <text x="506.0" y="164.33333333333334" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">asserted</text>
-<rect x="640" y="130" width="252" height="62" rx="8" ry="8" fill="#ffffff" stroke="#d0d0d0" stroke-width="1.5"/>
+<rect x="640" y="130" width="252" height="62" rx="8" ry="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
 <text x="766.0" y="164.33333333333334" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">-</text>
-<rect x="900" y="130" width="252" height="62" rx="8" ry="8" fill="#ffffff" stroke="#d0d0d0" stroke-width="1.5"/>
+<rect x="900" y="130" width="252" height="62" rx="8" ry="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
 <text x="1026.0" y="164.33333333333334" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">-</text>
-<rect x="1160" y="130" width="252" height="62" rx="8" ry="8" fill="#ffffff" stroke="#d0d0d0" stroke-width="1.5"/>
+<rect x="1160" y="130" width="252" height="62" rx="8" ry="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
 <text x="1286.0" y="164.33333333333334" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">-</text>
 <text x="40" y="239.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333" text-anchor="start">M1 AWVALID+WVALID (wants S0)</text>
-<rect x="380" y="200" width="252" height="62" rx="8" ry="8" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<rect x="380" y="200" width="252" height="62" rx="8" ry="8" fill="#99f6e4" stroke="#64748b" stroke-width="1.5"/>
 <text x="506.0" y="234.33333333333334" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">asserted</text>
-<rect x="640" y="200" width="252" height="62" rx="8" ry="8" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<rect x="640" y="200" width="252" height="62" rx="8" ry="8" fill="#99f6e4" stroke="#64748b" stroke-width="1.5"/>
 <text x="766.0" y="234.33333333333334" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">asserted</text>
-<rect x="900" y="200" width="252" height="62" rx="8" ry="8" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<rect x="900" y="200" width="252" height="62" rx="8" ry="8" fill="#99f6e4" stroke="#64748b" stroke-width="1.5"/>
 <text x="1026.0" y="234.33333333333334" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">asserted</text>
-<rect x="1160" y="200" width="252" height="62" rx="8" ry="8" fill="#ffffff" stroke="#d0d0d0" stroke-width="1.5"/>
+<rect x="1160" y="200" width="252" height="62" rx="8" ry="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
 <text x="1286.0" y="234.33333333333334" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">-</text>
 <text x="40" y="309.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333" text-anchor="start">rr_arbiter2 grant (priority_m0 reset =1)</text>
-<rect x="380" y="270" width="252" height="62" rx="8" ry="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<rect x="380" y="270" width="252" height="62" rx="8" ry="8" fill="#c7d2fe" stroke="#64748b" stroke-width="1.5"/>
 <text x="506.0" y="304.3333333333333" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">grant0 (M0)</text>
-<rect x="640" y="270" width="252" height="62" rx="8" ry="8" fill="#ffffff" stroke="#d0d0d0" stroke-width="1.5"/>
+<rect x="640" y="270" width="252" height="62" rx="8" ry="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
 <text x="766.0" y="304.3333333333333" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">-</text>
-<rect x="900" y="270" width="252" height="62" rx="8" ry="8" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<rect x="900" y="270" width="252" height="62" rx="8" ry="8" fill="#c7d2fe" stroke="#64748b" stroke-width="1.5"/>
 <text x="1026.0" y="304.3333333333333" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">grant1 (M1)</text>
-<rect x="1160" y="270" width="252" height="62" rx="8" ry="8" fill="#ffffff" stroke="#d0d0d0" stroke-width="1.5"/>
+<rect x="1160" y="270" width="252" height="62" rx="8" ry="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
 <text x="1286.0" y="304.3333333333333" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">-</text>
 <text x="40" y="379.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333" text-anchor="start">S0 write FSM state</text>
-<rect x="380" y="340" width="252" height="62" rx="8" ry="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+<rect x="380" y="340" width="252" height="62" rx="8" ry="8" fill="#fde68a" stroke="#64748b" stroke-width="1.5"/>
 <text x="506.0" y="367.8333333333333" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">IDLE-&gt;RESP</text>
 <text x="506.0" y="380.8333333333333" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">(same-cycle AW+W)</text>
-<rect x="640" y="340" width="252" height="62" rx="8" ry="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+<rect x="640" y="340" width="252" height="62" rx="8" ry="8" fill="#fde68a" stroke="#64748b" stroke-width="1.5"/>
 <text x="766.0" y="374.3333333333333" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">RESP</text>
-<rect x="900" y="340" width="252" height="62" rx="8" ry="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+<rect x="900" y="340" width="252" height="62" rx="8" ry="8" fill="#fde68a" stroke="#64748b" stroke-width="1.5"/>
 <text x="1026.0" y="367.8333333333333" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">IDLE-&gt;RESP</text>
 <text x="1026.0" y="380.8333333333333" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">(same-cycle AW+W)</text>
-<rect x="1160" y="340" width="252" height="62" rx="8" ry="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+<rect x="1160" y="340" width="252" height="62" rx="8" ry="8" fill="#fde68a" stroke="#64748b" stroke-width="1.5"/>
 <text x="1286.0" y="374.3333333333333" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">RESP</text>
 <text x="40" y="449.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333" text-anchor="start">S0 BVALID (to owner)</text>
-<rect x="380" y="410" width="252" height="62" rx="8" ry="8" fill="#ffffff" stroke="#d0d0d0" stroke-width="1.5"/>
+<rect x="380" y="410" width="252" height="62" rx="8" ry="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
 <text x="506.0" y="444.3333333333333" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">-</text>
-<rect x="640" y="410" width="252" height="62" rx="8" ry="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.5"/>
+<rect x="640" y="410" width="252" height="62" rx="8" ry="8" fill="#bfdbfe" stroke="#64748b" stroke-width="1.5"/>
 <text x="766.0" y="444.3333333333333" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">-&gt; M0</text>
-<rect x="900" y="410" width="252" height="62" rx="8" ry="8" fill="#ffffff" stroke="#d0d0d0" stroke-width="1.5"/>
+<rect x="900" y="410" width="252" height="62" rx="8" ry="8" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
 <text x="1026.0" y="444.3333333333333" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">-</text>
-<rect x="1160" y="410" width="252" height="62" rx="8" ry="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.5"/>
+<rect x="1160" y="410" width="252" height="62" rx="8" ry="8" fill="#bfdbfe" stroke="#64748b" stroke-width="1.5"/>
 <text x="1286.0" y="444.3333333333333" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#1a1a1a" text-anchor="middle">-&gt; M1</text>
 <text x="40" y="100" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666666">priority_m0 resets to 1, so M0 wins the first contested cycle; a grant flips priority_m0 to the loser regardless of who won, so the very next contested cycle goes the other way. Back-to-back gap between M0's grant (cycle 0) and M1's grant (cycle 2) is</text>
 <text x="40" y="115" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666666">exactly the 2 cycles / 20ns tb_axil_write_slave_port.v measures.</text>
-<rect x="40" y="520" width="14" height="14" fill="#d5e8d4" stroke="#82b366" stroke-width="1.25"/>
+<rect x="40" y="520" width="14" height="14" fill="#99f6e4" stroke="#64748b" stroke-width="1.25"/>
 <text x="62" y="531" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333333">Request lines held asserted by a master until it wins</text>
-<rect x="40" y="538" width="14" height="14" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.25"/>
+<rect x="40" y="538" width="14" height="14" fill="#c7d2fe" stroke="#64748b" stroke-width="1.25"/>
 <text x="62" y="549" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333333">Arbiter's combinational grant for that cycle</text>
-<rect x="40" y="556" width="14" height="14" fill="#fff2cc" stroke="#d6b656" stroke-width="1.25"/>
+<rect x="40" y="556" width="14" height="14" fill="#fde68a" stroke="#64748b" stroke-width="1.25"/>
 <text x="62" y="567" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333333">This slave's write-path FSM state</text>
-<rect x="40" y="574" width="14" height="14" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.25"/>
+<rect x="40" y="574" width="14" height="14" fill="#bfdbfe" stroke="#64748b" stroke-width="1.25"/>
 <text x="62" y="585" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333333">B response landing at the granted master</text>
 </svg>
