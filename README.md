@@ -14,8 +14,8 @@ every unmapped address gets a defined `DECERR` response rather than a hang.
 
 Verified two independent ways: a plain-Verilog self-checking suite, and a real
 SystemVerilog UVM environment on Verilator using Accellera's `uvm-core` rather than
-pyuvm. Between them they found three RTL bugs, and the two layers found different
-ones, which is the point.
+pyuvm. Between them they found three bugs, two in the RTL and one in the testbench
+monitor, and the two layers found different ones, which is the point.
 
 ## At a glance
 
@@ -25,7 +25,7 @@ ones, which is the point.
 | Methodology | directed Verilog, plus class-based SystemVerilog UVM |
 | Checking | UVM scoreboard predicting routing from an independent address map |
 | Reference | `tb/uvm/axi4l_addr_map.sv`, re-implemented rather than reusing the DUT decoder |
-| Bugs found | 3 in RTL, plus 2 testbench-methodology faults worth reading |
+| Bugs found | 3: 2 in RTL, 1 in the testbench monitor, plus 2 testbench-methodology faults worth reading |
 | Functional coverage | 16 procedural bins, reported per test; no suite-wide union |
 | Assertions | none; see [Coverage and what it is not](#coverage-and-what-it-is-not) |
 | Arbitration | round-robin; longest same-master streak under sustained contention is 1, measured |
@@ -227,7 +227,7 @@ The scoreboard predicts the expected slave from `axi4l_addr_map.sv`, a plain
 function re-implementing the address decode. It does not ask the DUT's own decoder
 to grade itself, which is the only reason a routing check means anything.
 
-### Three RTL bugs, and which layer found each
+### Three bugs (two RTL, one testbench), and which layer found each
 
 **Same-cycle completion**, found by the plain-Verilog suite. A fresh grant, AW and W
 can all resolve within one clock edge: the arbiter's grant is valid combinationally
@@ -258,7 +258,7 @@ The plain-Verilog testbenches always drove stimulus a few cycles after deasserti
 reset. The UVM driver starts at time zero, which exposed it immediately. Fixed by
 gating both at the source with `&& !rst`.
 
-**Monitor sampling edge**, found by UVM. A passive monitor sampling `#1` after
+**Monitor sampling edge**, a testbench bug rather than an RTL one, found by UVM. A passive monitor sampling `#1` after
 `posedge clk` is one step behind a driver that clears its own `VALID` with a
 nonblocking assignment at the edge it was accepted on. The same-cycle-completion
 path above means accept-and-withdraw can happen entirely within one posedge's
