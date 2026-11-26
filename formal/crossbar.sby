@@ -1,0 +1,19 @@
+[options]
+mode prove
+
+[engines]
+abc pdr
+
+[script]
+read -formal axil_addr_decode.v rr_arbiter2.v axil_write_slave_port.v axil_read_slave_port.v axil_decerr_responder.v axi4lite_crossbar.v
+read -formal crossbar_formal.sv
+prep -top crossbar_formal
+
+[files]
+../rtl/axil_addr_decode.v
+../rtl/rr_arbiter2.v
+../rtl/axil_write_slave_port.v
+../rtl/axil_read_slave_port.v
+../rtl/axil_decerr_responder.v
+../rtl/axi4lite_crossbar.v
+crossbar_formal.sv

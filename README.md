@@ -27,7 +27,7 @@ monitor, and the two layers found different ones, which is the point.
 | Reference | `tb/uvm/axi4l_addr_map.sv`, re-implemented rather than reusing the DUT decoder |
 | Bugs found | 3: 2 in RTL, 1 in the testbench monitor, plus 2 testbench-methodology faults worth reading |
 | Functional coverage | 16 procedural bins, reported per test; no suite-wide union |
-| Assertions | none; see [Coverage and what it is not](#coverage-and-what-it-is-not) |
+| Formal | AXI4-Lite handshake rules on all 10 interfaces the crossbar drives, plus no response without a request, proved unbounded with SymbiYosys (ABC PDR); 4/4 planted bugs make the proof fail |
 | Arbitration | round-robin; longest same-master streak under sustained contention is 1, measured |
 | Back-to-back latency | 20 ns, 2 cycles at a 10 ns clock, measured |
 | Toolchain | Icarus Verilog 13.0, Verilator 5.050, Accellera uvm-core 2020.3.1 |
@@ -298,9 +298,9 @@ file: Verilator silently elides class-member covergroups rather than erroring, s
 
 Two consequences worth stating rather than glossing:
 
-- **There are no covergroups and no coverpoints in this repository**, and no
-  `assert property` anywhere either. Protocol legality is checked by construction in
-  the drivers and by the scoreboard, not by concurrent assertions on the bus.
+- **There are no covergroups and no coverpoints in this repository.** Protocol
+  legality is checked in simulation by the drivers and the scoreboard, and proved
+  formally in `formal/` (see [Formal proof](#formal-proof)).
 - **Coverage is per test, with no union across the suite.** Each UVM test runs as a
   separate process, so the harness reports 1, 6, 2, 3 and 2 bins hit for the five
   tests respectively. There is no merged total, and none is claimed.
@@ -348,6 +348,34 @@ in the source, and reported honestly rather than dressed up.
 | `axil_ram_slave.v` | AXI4-Lite slave, parameter `WORD_ADDR_BITS` | Word-addressed, WSTRB-respecting RAM, 1-cycle response, deliberately not zero-wait |
 | `axil_to_apb_bridge.v` | AXI4-Lite slave in, APB3 master out | Serialises AXI onto a single-ported APB bus for S2 |
 | `axi4lite_crossbar.v` | 2x master port, 3x slave port | Top level, wiring decode, per-slave ports and decerr responders |
+
+## Formal proof
+
+`formal/crossbar_formal.sv` wraps the crossbar with both managers and all three
+subordinates as free inputs. They are assumed to follow AXI4-Lite (VALID held until
+READY, payload stable while waiting, one transaction outstanding per channel,
+responses only to accepted requests). Under those assumptions SymbiYosys with ABC's
+PDR engine proves, for every reachable state:
+
+1. on the six subordinate-side request channels and the four manager-side response
+   channels, VALID stays high and the payload stays stable until READY
+2. a manager never sees `BVALID` without an accepted AW and W, or `RVALID` without an
+   accepted AR
+
+The proof takes about 75 seconds. To show it is not vacuous, `formal/mutants.py`
+plants four bugs one at a time and each one makes it fail:
+
+| Planted bug | Proof |
+|---|---|
+| B response routed to the wrong manager | fails |
+| AW address taken from the other manager | fails |
+| AWVALID dropped once the W beat is done | fails |
+| R valid not gated on the owner | fails |
+
+```sh
+cd formal && sby -f crossbar.sby       # needs yosys, yosys-abc and sby
+python3 formal/mutants.py              # from the repo root
+```
 
 ## Build and run
 
@@ -399,9 +427,12 @@ See [`tb/uvm_setup/`](tb/uvm_setup/) for what those patches are and why.
 
 ## Limitations and next steps
 
-- **No SystemVerilog assertions.** Protocol legality is enforced by construction in
-  the drivers rather than watched on the bus, so an illegal transfer no driver would
-  generate also goes unchecked. SVA is the single highest-value addition here.
+- **Formal covers handshakes and response routing, not data.** `formal/` proves VALID
+  is held until READY with stable payload on every interface the crossbar drives,
+  and that no manager gets a response it has no request outstanding for. It does
+  not prove write data reaches the right subordinate; a data-tracking property is
+  the next step. Verilator 5.052 and later also support class-member covergroups,
+  which would remove the reason for the procedural bins.
 - **No covergroups, and no suite-wide coverage union.** Forced by Verilator for the
   first, and by per-test processes for the second. Merging coverage across runs
   would need a database the current flow does not write.
